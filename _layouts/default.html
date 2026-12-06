@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="red-room">
   <head>
     <meta charset="utf-8">
-    <title>{{ page.title }}</title>
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if page.title and page.title != "" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+    <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
   <body>
     {% include navbar.html %}
-    <main>
+    <main{% if page.url == "/" %} class="home-layout"{% elsif page.url == "/projects/" %} class="wide-layout"{% endif %}>
       {{ content }}
     </main>
     {% include footer.html %}

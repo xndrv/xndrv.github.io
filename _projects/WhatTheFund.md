@@ -2,6 +2,7 @@
 layout: page
 title: "WhatTheFund"
 description: "A webapp that attempts to lower the entry into investing in ETFs using LLMS to explain concepts and investment opportunities"
+homepage_description: "An LLM-powered guide to investing in ETFs."
 technologies: ["LLMs", "python", "Ollama", "React"]
 featured: true
 date: 2025-06-08

@@ -2,6 +2,7 @@
 layout: page
 title: "SOLDAR"
 description: "Supporting low volume PCB prototyping using collaborative robots"
+homepage_description: "Supporting low-volume PCB prototyping with collaborative robots."
 technologies: ["CPP", "Unity", "Augmented reality", "6DOF robot programming"]
 featured: true
 date: 2024-10-08

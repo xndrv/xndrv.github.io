@@ -2,6 +2,7 @@
 layout: page
 title: "StoryStick++"
 description: "Dimensional measurement remains one of the most error-prone activities in making, engineering, and construction, despite the technical precision of modern instruments. Errors frequently arise not from the tools themselves, but from usability challenges: correct alignment of tools, interpreting numeric values, and transferring measurements across media. We introduce StoryStick++, a novel measurement system that rethinks measurement as an interactive, unit-less process."
+homepage_description: "Rethinking measurement as an interactive, unit-less process."
 technologies: ["Tangible Interfaces", "Electronics", "Smartphone sensing"]
 featured: true
 date: 2026-04-01

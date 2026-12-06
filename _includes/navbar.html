@@ -1,14 +1,37 @@
-<nav>
-  <div class="nav-home">
-    <a href="/" {% if page.url == "/" %}class="active"{% endif %}>Home</a>
-  </div>
-  <div class="nav-links">
-    {% for nav_item in site.pages %}
-      {% if nav_item.title and nav_item.url != "/" %}
-        <a href="{{ nav_item.url }}" {% if page.url == nav_item.url %}class="active"{% endif %}>
-          {{ nav_item.title }}
-        </a>
-      {% endif %}
-    {% endfor %}
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.title }}</a>
+    <div class="nav-links">
+      {% for nav_item in site.pages %}
+        {% if nav_item.title and nav_item.url != "/" %}
+          <a href="{{ nav_item.url | relative_url }}"{% if page.url == nav_item.url %} aria-current="page"{% endif %}>{{ nav_item.title }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <button id="theme-trigger" class="theme-icon-button" type="button" aria-label="Choose theme" aria-haspopup="dialog" aria-controls="theme-dialog" title="Choose theme" hidden>
+      <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+    </button>
   </div>
 </nav>
+
+<dialog id="theme-dialog" aria-labelledby="theme-title">
+  <div class="theme-dialog-heading">
+    <h2 id="theme-title">Theme</h2>
+    <form method="dialog">
+      <button class="theme-icon-button" type="submit" aria-label="Close theme chooser" title="Close">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </form>
+  </div>
+  <div class="theme-options">
+    <button class="theme-icon-button" type="button" data-theme-choice="red-room" aria-label="Red Room" title="Red Room">
+      <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+    </button>
+    <button class="theme-icon-button" type="button" data-theme-choice="charcoal" aria-label="Charcoal" title="Charcoal">
+      <i class="fa-solid fa-moon" aria-hidden="true"></i>
+    </button>
+    <button class="theme-icon-button" type="button" data-theme-choice="white" aria-label="White" title="White">
+      <i class="fa-solid fa-sun" aria-hidden="true"></i>
+    </button>
+  </div>
+</dialog>

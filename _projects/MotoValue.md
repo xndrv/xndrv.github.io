@@ -6,6 +6,7 @@ technologies: ["Vercel", "Regression model"]
 featured: true
 date: 2025-01-01
 image: /assets/pictures/MotoValue/Overview.png
+homepage_image_fit: contain
 ---
 
 # MotoValue

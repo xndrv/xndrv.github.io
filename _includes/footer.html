@@ -2,9 +2,8 @@
   <div class="footer-inner">
     <div class="footer-links">
       {% for link in site.social_links %}
-        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link.title }}">
-          <i class="fa-brands fa-{{ link.icon }}"></i>
-          {{ link.title }}
+        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link.title }}" title="{{ link.title }}">
+          <i class="fa-brands fa-{{ link.icon }}" aria-hidden="true"></i>
         </a>
       {% endfor %}
     </div>

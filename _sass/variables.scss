@@ -1,25 +1,52 @@
-// Font
 @font-face {
-  font-family: 'Jersey20';
-  src: url('/assets/fonts/Jersey_20/Jersey20-Regular.ttf') format('truetype');
+  font-family: 'Jersey 20';
+  src: url('../fonts/Jersey_20/Jersey20-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
-  size-adjust: 140%;
 }
 
-$font-family: 'Jersey20';
-
-// Colors
-$bg-gradient: linear-gradient(to bottom right, #1c1c1c 40%, #2e1010 100%);
-$bg-color: #1c1c1c;
-$navbar-bg: #1a1a1a;
-$text-color: #f0f0f0;
-$text-muted: #999;
-$accent: #c0392b;
-$navbar-text: #f0f0f0;
-
-// Layout
+$font-family: 'Jersey 20', system-ui, sans-serif;
 $max-width: 860px;
-$navbar-height: 60px;
+$wide-width: 1152px;
 
+:root {
+  color-scheme: dark;
+  --page-color: #161316;
+  --page-background:
+    radial-gradient(ellipse 42rem 25rem at 52% 19rem, #a93a503b, transparent),
+    radial-gradient(ellipse 48rem 20rem at 50% 45rem, #9b2b4328, transparent),
+    linear-gradient(#161316, #1c1418 50%, #151215);
+  --nav-surface: #161316f2;
+  --text: #fff5f4;
+  --secondary: #d7cdcf;
+  --muted: #bcadb1;
+  --accent: #f19090;
+  --award: #ffd89b;
+  --line: #faeff32b;
+  --card-surface: linear-gradient(135deg, #fdeef412, #ffffff08 55%, #fbdde810);
+  --card-edge: linear-gradient(135deg, #fff5f49b, #fff4f337 58%, #ffdadb4f);
+  --card-border: #fff5f44d;
+}
+
+:root[data-theme='charcoal'] {
+  --page-color: #181818;
+  --page-background: none;
+  --nav-surface: #181818f2;
+}
+
+:root[data-theme='white'] {
+  color-scheme: light;
+  --page-color: #faf9f7;
+  --page-background: none;
+  --nav-surface: #faf9f7f2;
+  --text: #252124;
+  --secondary: #51484c;
+  --muted: #675b61;
+  --accent: #a52f45;
+  --award: #785015;
+  --line: #30212930;
+  --card-surface: linear-gradient(135deg, #fff, #f3eff1 55%, #fefcfc);
+  --card-edge: linear-gradient(135deg, #baaeb5, #e3dbdf 58%, #c9bec4);
+  --card-border: #baafb6;
+}

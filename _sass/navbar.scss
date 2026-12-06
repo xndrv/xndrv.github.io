@@ -1,42 +1,115 @@
-nav {
-  background-color: $navbar-bg;
-  height: $navbar-height;
-  display: flex;
-  align-items: center;
-  padding: 0 2rem;
+.site-nav {
   position: sticky;
   top: 0;
   z-index: 100;
+  background: var(--nav-surface);
+  backdrop-filter: blur(14px);
 
-  .nav-home {
-    margin-right: auto; // pushes everything else to the right
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: $wide-width;
+    min-height: 4.5rem;
+    margin: 0 auto;
+    padding: 0.6rem clamp(0rem, 3vw, 1.25rem);
+    gap: 0.6rem clamp(1rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--line);
+  }
 
-    a {
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: 0.03em;
-    }
+  .nav-brand {
+    margin-right: auto;
+    font-size: 1.5rem;
   }
 
   .nav-links {
     display: flex;
-    gap: 2rem;
+    gap: clamp(0.65rem, 2vw, 1.6rem);
+    flex-wrap: wrap;
   }
 
   a {
-    color: $accent;           // red, same as page links
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: color 0.2s ease;
+    color: var(--text);
 
-    &:hover {
-      color: lighten($accent, 20%);
-    }
-
-    &.active {
-      color: $navbar-text;    // white when selected (#f0f0f0)
-    }
+    &:hover,
+    &[aria-current='page']:not(.nav-brand) { color: var(--accent); }
   }
 }
 
+.theme-icon-button:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0.4rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-size: 1.15rem;
+  cursor: pointer;
+
+  &:hover { color: var(--accent); }
+}
+
+#theme-dialog {
+  box-sizing: border-box;
+  width: min(14rem, calc(100vw - 2rem));
+  padding: 0.85rem;
+  color: var(--text);
+  background: var(--page-color);
+  border: 1px solid var(--card-border);
+
+  &::backdrop { background: #07050870; }
+
+  .theme-dialog-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 { margin: 0 0 0 0.3rem; font-size: 1.45rem; }
+
+  .theme-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+  }
+
+  .theme-options button {
+    min-height: 3rem;
+    border-color: var(--line);
+    background: var(--card-surface);
+
+    &[aria-pressed='true'] {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+
+  [data-theme-choice='red-room'] i { color: var(--accent); }
+}
+
+@media (max-width: 1216px) {
+  .site-nav { padding-inline: 1rem; }
+}
+
+@media (max-width: 600px) {
+  .site-nav .nav-inner {
+    gap: 0.4rem 0.85rem;
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-nav { padding-inline: 0.75rem; }
+  .site-nav .nav-inner { column-gap: 0.45rem; }
+  .site-nav .nav-brand { font-size: 1.25rem; }
+  .site-nav .nav-links { font-size: 0.95rem; }
+}
+
+@media (max-width: 350px) {
+  .site-nav .nav-brand { flex-basis: 100%; }
+  .site-nav .nav-links { margin-right: auto; }
+}
