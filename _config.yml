@@ -24,8 +24,8 @@ description: >- # this means to ignore newlines until "baseurl:"
   Programmer, Scientist, Researcher, Maker
 
 baseurl: "" #
-domain: xndrv.github.io
-url: https://xndrv.github.io
+domain: www.xndrv.com
+url: https://www.xndrv.com
 
 github_username: xndrv
 linkedin_username: xander-vaes-9025721b1
